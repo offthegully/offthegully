@@ -4,6 +4,9 @@
 #   deploy/deploy.sh bootstrap <user@host> <letsencrypt-email>   first-time server setup
 #   deploy/deploy.sh <user@host>                                 pull latest and reload nginx
 #
+# Bootstrap as whatever user the host gave you (root, ubuntu); it disables
+# root login, so use deploy@<host> from then on.
+#
 # The server pulls from origin, so push before deploying.
 set -euo pipefail
 

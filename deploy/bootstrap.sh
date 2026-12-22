@@ -6,6 +6,10 @@
 #
 # DNS for offthegully.com and www.offthegully.com must already point at this
 # server, or the certificate request will fail.
+#
+# Creates a `deploy` user with passwordless sudo and the SSH keys of whoever
+# ran this, then disables root and password SSH logins. Connect as
+# deploy@<host> afterwards.
 set -euo pipefail
 
 REPO_URL=${1:?usage: bootstrap.sh <repo-url> <letsencrypt-email>}
@@ -14,6 +18,7 @@ EMAIL=${2:?usage: bootstrap.sh <repo-url> <letsencrypt-email>}
 DOMAIN=offthegully.com
 APP_DIR=/var/www/offthegully
 NODE_MAJOR=24
+DEPLOY_USER=deploy
 
 if [[ $EUID -ne 0 ]]; then
     echo "must run as root" >&2
@@ -25,12 +30,54 @@ log() { printf '\n==> %s\n' "$*"; }
 log "Installing packages"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
-apt-get install -yq nginx certbot git ufw curl ca-certificates
+apt-get install -yq nginx certbot git ufw curl ca-certificates unattended-upgrades
 
 if ! command -v node >/dev/null || [[ $(node -v) != v${NODE_MAJOR}.* ]]; then
     log "Installing Node ${NODE_MAJOR}"
     curl -fsSL "https://deb.nodesource.com/setup_${NODE_MAJOR}.x" | bash -
     apt-get install -yq nodejs
+fi
+
+log "Enabling automatic security updates"
+cat > /etc/apt/apt.conf.d/20auto-upgrades <<EOF
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+EOF
+
+log "Setting up ${DEPLOY_USER} user"
+if ! id "$DEPLOY_USER" >/dev/null 2>&1; then
+    adduser --disabled-password --gecos '' "$DEPLOY_USER"
+fi
+usermod -aG sudo "$DEPLOY_USER"
+echo "${DEPLOY_USER} ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/90-${DEPLOY_USER}"
+chmod 440 "/etc/sudoers.d/90-${DEPLOY_USER}"
+visudo -cf "/etc/sudoers.d/90-${DEPLOY_USER}"
+
+# Give deploy the keys of root and of the sudo user running this (e.g. ubuntu).
+DEPLOY_HOME=$(getent passwd "$DEPLOY_USER" | cut -d: -f6)
+install -d -m 700 -o "$DEPLOY_USER" -g "$DEPLOY_USER" "${DEPLOY_HOME}/.ssh"
+key_sources=(/root/.ssh/authorized_keys "${DEPLOY_HOME}/.ssh/authorized_keys")
+if [[ -n ${SUDO_USER:-} ]]; then
+    key_sources+=("$(getent passwd "$SUDO_USER" | cut -d: -f6)/.ssh/authorized_keys")
+fi
+keys=$(cat "${key_sources[@]}" 2>/dev/null | grep -E '^(ssh-|ecdsa-|sk-)' | sort -u || true)
+printf '%s\n' "$keys" | sed '/^$/d' \
+    | install -m 600 -o "$DEPLOY_USER" -g "$DEPLOY_USER" /dev/stdin "${DEPLOY_HOME}/.ssh/authorized_keys"
+
+log "Hardening SSH"
+if [[ -s ${DEPLOY_HOME}/.ssh/authorized_keys ]]; then
+    # sshd uses the first value it sees and Ubuntu includes sshd_config.d/*
+    # before the main config, so 00- beats e.g. 50-cloud-init.conf.
+    cat > /etc/ssh/sshd_config.d/00-hardening.conf <<EOF
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PubkeyAuthentication yes
+EOF
+    sshd -t
+    systemctl reload ssh || systemctl restart ssh
+else
+    echo "warning: no SSH keys found for ${DEPLOY_USER}; leaving SSH config alone to avoid a lockout" >&2
 fi
 
 log "Configuring firewall"
@@ -78,4 +125,4 @@ nginx -t
 systemctl enable nginx
 systemctl reload nginx
 
-log "Done: https://${DOMAIN}"
+log "Done: https://${DOMAIN} (deploy with ${DEPLOY_USER}@<host>)"

@@ -33,13 +33,17 @@ from this repo:
 
 ```sh
 deploy/deploy.sh bootstrap root@<server> you@example.com   # once, on a fresh Ubuntu 24.04+ box
-deploy/deploy.sh root@<server>                             # after each push
+deploy/deploy.sh deploy@<server>                           # after each push
 ```
 
 Bootstrap installs nginx, certbot, git and Node, enables the firewall
-(ssh/80/443), clones the repo to `/var/www/offthegully`, gets the TLS cert and
-enables `nginx/offthegully.conf`. It's safe to re-run. Certs renew
-automatically via certbot's systemd timer.
+(ssh/80/443) and automatic security updates, clones the repo to
+`/var/www/offthegully`, gets the TLS cert and enables `nginx/offthegully.conf`.
+Certs renew automatically via certbot's systemd timer.
+
+It also creates a `deploy` user (passwordless sudo, your SSH keys) and turns
+off root and password SSH logins, so connect as `deploy@<server>` afterwards,
+including to re-run bootstrap.
 
 Deploys pull `origin` on the server, so push first. Apps must be started
 separately (systemd, pm2, docker, ...).
