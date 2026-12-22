@@ -26,6 +26,15 @@ A directory is either:
 Adding a new directory under `site/` works the same way; no change to the main
 nginx config is needed.
 
+## Theme
+
+`site/assets/theme.css` is the shared look: logo colors (navy `#2b324b`, sky
+`#bed7ea`, sea `#5b85aa`, clay `#ea8b54`, exposed as `--otg-*` CSS variables)
+and bold uppercase Aquavit for headings and nav. Pages (and apps) link it with
+`<link rel="stylesheet" href="/assets/theme.css">` and reuse the header/footer
+markup from any existing page. The font is self-hosted: put `aquavit.woff2`
+(or `aquavit.otf`) in `site/assets/fonts/`; until then it falls back to Impact.
+
 ## Deploy
 
 Point DNS for `offthegully.com` and `www.offthegully.com` at the server, then

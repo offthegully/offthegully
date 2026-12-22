@@ -1,0 +1,211 @@
+/*
+ * off the gully theme. Link from any page or app:
+ *   <link rel="stylesheet" href="/assets/theme.css">
+ *
+ * Colors come from the logo (site/assets/logo.png). Headings, nav and
+ * anything with .display use Aquavit, bold and uppercase. Drop the font
+ * files in site/assets/fonts/ (aquavit.woff2, and/or aquavit.otf).
+ */
+
+@font-face {
+  font-family: "Aquavit";
+  src: url("/assets/fonts/aquavit.woff2") format("woff2"),
+       url("/assets/fonts/aquavit.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Logo palette */
+  --otg-navy:  #2b324b;
+  --otg-sky:   #bed7ea;
+  --otg-sea:   #5b85aa;
+  --otg-clay:  #ea8b54;
+
+  /* Roles */
+  --otg-bg:      #f4f8fb;
+  --otg-surface: #ffffff;
+  --otg-ink:     var(--otg-navy);
+  --otg-muted:   #5a6278;
+  --otg-accent:  var(--otg-clay);
+  --otg-link:    var(--otg-sea);
+  --otg-line:    var(--otg-sky);
+
+  --otg-font-display: "Aquavit", Impact, "Arial Black", sans-serif;
+  --otg-font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --otg-max: 60rem;
+  --otg-gutter: 1rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--otg-bg);
+  color: var(--otg-ink);
+  font: 1rem/1.6 var(--otg-font-body);
+}
+
+h1, h2, h3, h4, .display {
+  font-family: var(--otg-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin: 0 0 0.5em;
+}
+
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); }
+h2 { font-size: clamp(1.5rem, 4vw, 2.25rem); }
+h3 { font-size: 1.375rem; }
+
+a { color: var(--otg-link); text-underline-offset: 0.15em; }
+a:hover { color: var(--otg-accent); }
+
+img { max-width: 100%; height: auto; }
+
+.container {
+  width: 100%;
+  max-width: var(--otg-max);
+  margin: 0 auto;
+  padding: 0 var(--otg-gutter);
+}
+
+/* Header: logo + wordmark, then nav */
+
+.site-header {
+  border-bottom: 4px solid var(--otg-navy);
+  background: var(--otg-surface);
+}
+
+.site-header .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--otg-ink);
+  text-decoration: none;
+}
+
+.brand:hover { color: var(--otg-ink); }
+
+.brand img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+}
+
+.brand-name {
+  font-family: var(--otg-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  font-family: var(--otg-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: var(--otg-ink);
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  padding-bottom: 0.1em;
+}
+
+.site-nav a:hover { color: var(--otg-accent); }
+
+.site-nav a[aria-current="page"] {
+  border-bottom-color: var(--otg-accent);
+}
+
+/* Main + footer */
+
+main {
+  flex: 1;
+  padding: 2.5rem 0 3rem;
+}
+
+.eyebrow {
+  font-family: var(--otg-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--otg-accent);
+  margin: 0 0 0.25rem;
+}
+
+.lede {
+  font-size: 1.125rem;
+  color: var(--otg-muted);
+  max-width: 40rem;
+}
+
+.site-footer {
+  background: var(--otg-navy);
+  color: var(--otg-sky);
+  font-size: 0.875rem;
+}
+
+.site-footer .container {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+.site-footer a { color: var(--otg-sky); }
+.site-footer a:hover { color: var(--otg-clay); }
+
+/* Buttons */
+
+.button {
+  display: inline-block;
+  font-family: var(--otg-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--otg-navy);
+  color: var(--otg-bg);
+  border: 0;
+  border-radius: 999px;
+  padding: 0.6em 1.4em;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover { background: var(--otg-clay); color: var(--otg-navy); }
+
+@media (max-width: 30rem) {
+  .brand img { width: 44px; height: 44px; }
+  .brand-name { font-size: 1.4rem; }
+  .site-nav { width: 100%; }
+  .site-nav ul { gap: 0.25rem 0.9rem; }
+  .site-nav a { font-size: 0.95rem; }
+}
