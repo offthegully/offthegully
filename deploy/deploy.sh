@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Deploy offthegully.com from your machine.
+#
+#   deploy/deploy.sh bootstrap <user@host> <letsencrypt-email>   first-time server setup
+#   deploy/deploy.sh <user@host>                                 pull latest and reload nginx
+#
+# The server pulls from origin, so push before deploying.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+APP_DIR=/var/www/offthegully
+
+usage() {
+    sed -n '4,5s/^# //p' "$0" >&2
+    exit 1
+}
+
+if [[ ${1:-} == bootstrap ]]; then
+    HOST=${2:-}
+    EMAIL=${3:-}
+    [[ -n $HOST && -n $EMAIL ]] || usage
+    REPO_URL=$(git remote get-url origin)
+
+    scp deploy/bootstrap.sh "${HOST}:/tmp/otg-bootstrap.sh"
+    ssh -t "$HOST" "sudo bash /tmp/otg-bootstrap.sh '$REPO_URL' '$EMAIL' && rm /tmp/otg-bootstrap.sh"
+    exit
+fi
+
+HOST=${1:-}
+[[ -n $HOST ]] || usage
+
+git fetch -q origin
+if ! upstream=$(git rev-parse '@{u}' 2>/dev/null) || [[ $(git rev-parse HEAD) != "$upstream" ]]; then
+    echo "warning: local HEAD isn't what's pushed; the server deploys origin" >&2
+fi
+
+ssh -t "$HOST" "sudo git -C $APP_DIR pull --ff-only && sudo nginx -t && sudo systemctl reload nginx"

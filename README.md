@@ -28,12 +28,18 @@ nginx config is needed.
 
 ## Deploy
 
+Point DNS for `offthegully.com` and `www.offthegully.com` at the server, then
+from this repo:
+
 ```sh
-git clone <repo> /var/www/offthegully
-sudo ln -s /var/www/offthegully/nginx/offthegully.conf /etc/nginx/sites-enabled/
-sudo certbot certonly --webroot -w /var/www/certbot -d offthegully.com -d www.offthegully.com
-sudo nginx -t && sudo systemctl reload nginx
+deploy/deploy.sh bootstrap root@<server> you@example.com   # once, on a fresh Ubuntu 24.04+ box
+deploy/deploy.sh root@<server>                             # after each push
 ```
 
-After adding or removing a `route.conf`, reload nginx. Apps must be started
+Bootstrap installs nginx, certbot, git and Node, enables the firewall
+(ssh/80/443), clones the repo to `/var/www/offthegully`, gets the TLS cert and
+enables `nginx/offthegully.conf`. It's safe to re-run. Certs renew
+automatically via certbot's systemd timer.
+
+Deploys pull `origin` on the server, so push first. Apps must be started
 separately (systemd, pm2, docker, ...).
