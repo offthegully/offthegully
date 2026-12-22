@@ -1,0 +1,17 @@
+# Copy to ./site/<dir>/route.conf to serve offthegully.com/<dir> from an app
+# instead of static files. Example for ./site/store as a Next.js app on :3001.
+#
+# The app must expect to live under the prefix, since nginx passes the
+# full path through unchanged. For Next.js, in next.config.js:
+#   module.exports = { basePath: '/store' }
+# and run it with: next start -p 3001
+
+location = /store {
+    proxy_pass http://127.0.0.1:3001;
+    include /var/www/offthegully/nginx/proxy-headers.conf;
+}
+
+location ^~ /store/ {
+    proxy_pass http://127.0.0.1:3001;
+    include /var/www/offthegully/nginx/proxy-headers.conf;
+}
