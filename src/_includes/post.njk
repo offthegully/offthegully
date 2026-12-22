@@ -1,0 +1,14 @@
+---
+layout: base.njk
+---
+<article class="prose">
+  <p class="eyebrow"><a href="/blog/">blog</a> · <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time></p>
+  <h1>{{ title }}</h1>
+  {%- if summary %}
+  <p class="lede">{{ summary }}</p>
+  {%- endif %}
+  {%- if tags %}
+  <ul class="tags">{% for tag in tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+  {%- endif %}
+  {{ content | safe }}
+</article>

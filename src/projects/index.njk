@@ -1,0 +1,27 @@
+---
+layout: base.njk
+title: projects
+---
+      <h1>projects</h1>
+      <ul class="card-grid">
+        {%- for project in collections.projects %}
+        <li class="card">
+          <a href="{{ project.url }}">
+            {%- if project.data.cover %}
+            <img src="{{ project.url }}{{ project.data.cover }}" alt="" loading="lazy">
+            {%- endif %}
+            <div class="card-body">
+              {%- if project.data.status %}
+              <p class="eyebrow">{{ project.data.status }}</p>
+              {%- endif %}
+              <h2>{{ project.data.title }}</h2>
+              {%- if project.data.summary %}
+              <p>{{ project.data.summary }}</p>
+              {%- endif %}
+            </div>
+          </a>
+        </li>
+        {%- else %}
+        <li><p>No projects yet.</p></li>
+        {%- endfor %}
+      </ul>

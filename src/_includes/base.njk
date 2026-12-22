@@ -1,9 +1,13 @@
+{%- set section = page.url.split("/")[1] -%}
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>off the gully — projects</title>
+  <title>{% if title %}{{ site.name }} — {{ title }}{% else %}{{ site.name }}{% endif %}</title>
+  {%- if summary %}
+  <meta name="description" content="{{ summary }}">
+  {%- endif %}
   <link rel="icon" type="image/png" href="/assets/favicon.png">
   <link rel="stylesheet" href="/assets/theme.css">
 </head>
@@ -12,23 +16,20 @@
     <div class="container">
       <a class="brand" href="/">
         <img src="/assets/logo.png" alt="" width="56" height="56">
-        <span class="brand-name">off the gully</span>
+        <span class="brand-name">{{ site.name }}</span>
       </a>
       <nav class="site-nav" aria-label="Main">
         <ul>
-          <li><a href="/">home</a></li>
-          <li><a href="/store/">store</a></li>
-          <li><a href="/blog/">blog</a></li>
-          <li><a href="/photos/">photos</a></li>
-          <li><a href="/projects/" aria-current="page">projects</a></li>
-          <li><a href="/chat/">chat</a></li>
+          {%- for item in site.nav %}
+          <li><a href="{{ item.url }}"{% if item.url.split("/")[1] == section %} aria-current="page"{% endif %}>{{ item.name }}</a></li>
+          {%- endfor %}
         </ul>
       </nav>
     </div>
   </header>
   <main>
     <div class="container">
-      <h1>projects</h1>
+{{ content | safe }}
     </div>
   </main>
   <footer class="site-footer">

@@ -2,7 +2,7 @@
 # Deploy offthegully.com from your machine.
 #
 #   deploy/deploy.sh bootstrap <user@host> <letsencrypt-email>   first-time server setup
-#   deploy/deploy.sh <user@host>                                 pull latest and reload nginx
+#   deploy/deploy.sh <user@host>                                 pull latest, build, reload nginx
 #
 # Bootstrap as whatever user the host gave you (root, ubuntu); it disables
 # root login, so use deploy@<host> from then on.
@@ -38,4 +38,9 @@ if ! upstream=$(git rev-parse '@{u}' 2>/dev/null) || [[ $(git rev-parse HEAD) !=
     echo "warning: local HEAD isn't what's pushed; the server deploys origin" >&2
 fi
 
-ssh -t "$HOST" "sudo git -C $APP_DIR pull --ff-only && sudo nginx -t && sudo systemctl reload nginx"
+# Pages are built from src/ on the server (scripts/build.sh); a failed build
+# leaves the live site as it was.
+ssh -t "$HOST" "cd $APP_DIR && sudo git pull --ff-only \
+    && sudo npm ci --ignore-scripts --no-audit --no-fund \
+    && sudo npm run build \
+    && sudo nginx -t && sudo systemctl reload nginx"

@@ -209,3 +209,125 @@ main {
   .site-nav ul { gap: 0.25rem 0.9rem; }
   .site-nav a { font-size: 0.95rem; }
 }
+
+/* Tags */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  background: var(--otg-sky);
+  color: var(--otg-navy);
+  border-radius: 999px;
+  padding: 0.1em 0.75em;
+  font-size: 0.8rem;
+}
+
+/* Blog index */
+
+.post-list {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 42rem;
+}
+
+.post-list li {
+  padding: 1.25rem 0;
+  border-top: 2px solid var(--otg-line);
+}
+
+.post-list time {
+  font-size: 0.875rem;
+  color: var(--otg-muted);
+}
+
+.post-list h2 {
+  font-size: 1.6rem;
+  margin: 0.15em 0 0.25em;
+}
+
+.post-list h2 a { color: var(--otg-ink); text-decoration: none; }
+.post-list h2 a:hover { color: var(--otg-accent); }
+.post-list p { margin: 0; color: var(--otg-muted); }
+
+/* Project cards */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.25rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card a {
+  display: block;
+  height: 100%;
+  background: var(--otg-surface);
+  border: 2px solid var(--otg-line);
+  border-radius: 12px;
+  overflow: hidden;
+  color: var(--otg-ink);
+  text-decoration: none;
+}
+
+.card a:hover { border-color: var(--otg-accent); color: var(--otg-ink); }
+
+.card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--otg-sky);
+}
+
+.card-body { padding: 1rem 1.25rem 1.25rem; }
+.card h2 { font-size: 1.4rem; margin-bottom: 0.25em; }
+.card p { margin: 0; color: var(--otg-muted); }
+.card .eyebrow { font-size: 0.8rem; margin-bottom: 0.25rem; color: var(--otg-accent); }
+
+/* Long-form content (blog posts, project pages) */
+
+.prose { max-width: 42rem; }
+.prose .eyebrow a { color: inherit; text-decoration: none; }
+.prose .eyebrow a:hover { text-decoration: underline; }
+.prose h2 { margin-top: 1.75em; }
+.prose h3 { margin-top: 1.5em; }
+.prose img, .prose .cover { display: block; border-radius: 8px; margin: 1.5rem 0; }
+
+.prose blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 4px solid var(--otg-accent);
+  color: var(--otg-muted);
+}
+
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background: var(--otg-sky);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+}
+
+.prose pre {
+  background: var(--otg-navy);
+  color: var(--otg-bg);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+}
+
+.prose pre code { background: none; padding: 0; color: inherit; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.button-alt { background: var(--otg-sky); color: var(--otg-navy); }
