@@ -1,6 +1,6 @@
 // Home page hero: the diver backflips off the left cliff, and each splash
 // brings one of the site's leaps (software, writing, ...) up out of the water.
-// The leaps come from the links under the scene (src/index.njk).
+// The leaps come from the scene's data-leaps attribute (src/index.njk).
 (() => {
   const svg = document.querySelector(".hero-scene");
   if (!svg) return;
@@ -13,8 +13,7 @@
   const ripples = $("hero-ripples");
   const word = $("hero-word");
   const wordLink = $("hero-word-link");
-  const links = [...document.querySelectorAll(".hero-leaps a")];
-  const leaps = links.map((a) => ({ word: a.textContent, url: a.getAttribute("href") }));
+  const leaps = JSON.parse(svg.dataset.leaps);
 
   // Scene geometry, in viewBox units. Feet rest on the cliff ledge at y=100.
   const START = { x: 96, y: 76 };
@@ -49,7 +48,6 @@
   function setLeap(i) {
     word.textContent = leaps[i].word;
     wordLink.setAttribute("href", leaps[i].url);
-    links.forEach((a, j) => a.classList.toggle("is-active", j === i));
   }
 
   // Splash: droplets thrown up and out under gravity, plus rings on the water.

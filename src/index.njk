@@ -1,6 +1,6 @@
 ---
 layout: base.njk
-tagline: Software, and other leaps.
+tagline: our creative endeavors
 leaps:
   - { word: software, url: /projects/ }
   - { word: writing, url: /blog/ }
@@ -11,7 +11,7 @@ leaps:
       <section class="hero">
         {#- The logo, redrawn so its parts can move. /assets/home.js runs the dive:
             the diver flips off the left cliff and each splash brings up one leap. -#}
-        <svg class="hero-scene" viewBox="0 0 400 400" role="img" aria-labelledby="hero-title">
+        <svg class="hero-scene" data-leaps="{{ leaps | dump }}" viewBox="0 0 400 400" role="img" aria-labelledby="hero-title">
           <title id="hero-title">A diver backflips off a cliff into the sea</title>
           <defs>
             <clipPath id="hero-disc"><circle cx="200" cy="200" r="186"/></clipPath>
@@ -41,12 +41,7 @@ leaps:
           </g>
         </svg>
 
-        <p class="hero-tagline display">{{ tagline }}</p>
-
-        <ul class="hero-leaps">
-          {%- for leap in leaps %}
-          <li><a href="{{ leap.url }}">{{ leap.word }}</a></li>
-          {%- endfor %}
-        </ul>
+        <h1 class="hero-title">{{ site.name }}</h1>
+        <p class="hero-tagline">{{ tagline }}</p>
       </section>
       <script src="/assets/home.js" defer></script>
