@@ -1,5 +1,6 @@
 export default {
   name: "off the gully",
+  email: "offthegully@gmail.com",
   nav: [
     { name: "home", url: "/" },
     { name: "store", url: "/store/" },
