@@ -38,9 +38,11 @@ if ! upstream=$(git rev-parse '@{u}' 2>/dev/null) || [[ $(git rev-parse HEAD) !=
     echo "warning: local HEAD isn't what's pushed; the server deploys origin" >&2
 fi
 
-# Pages are built from src/ on the server (scripts/build.sh); a failed build
-# leaves the live site as it was.
-ssh -t "$HOST" "cd $APP_DIR && sudo git pull --ff-only \
+# The server's checkout mirrors origin: reset rather than pull, so a
+# force-pushed branch still deploys. Untracked files (generated pages, app
+# dirs in site/) are left alone. Pages are built from src/ on the server
+# (scripts/build.sh); a failed build leaves the live site as it was.
+ssh -t "$HOST" "cd $APP_DIR && sudo git fetch -q origin && sudo git reset -q --hard '@{u}' \
     && sudo npm ci --ignore-scripts --no-audit --no-fund \
     && sudo npm run build \
     && sudo nginx -t && sudo systemctl reload nginx"

@@ -87,7 +87,8 @@ ufw --force enable
 
 log "Fetching site into ${APP_DIR}"
 if [[ -d ${APP_DIR}/.git ]]; then
-    git -C "$APP_DIR" pull --ff-only
+    git -C "$APP_DIR" fetch -q origin
+    git -C "$APP_DIR" reset -q --hard '@{u}'
 else
     git clone "$REPO_URL" "$APP_DIR"
 fi
