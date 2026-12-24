@@ -331,3 +331,70 @@ main {
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 .button-alt { background: var(--otg-sky); color: var(--otg-navy); }
+
+/* Home hero: animated logo (see site/assets/home.js), tagline, leaps */
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem 0 2rem;
+}
+
+.hero-scene {
+  width: min(26rem, 85vw);
+  height: auto;
+  overflow: visible;
+}
+
+.hero-word {
+  font-family: var(--otg-font-display);
+  font-weight: 700;
+  font-size: 34px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  fill: var(--otg-bg);
+  stroke: var(--otg-navy);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+#hero-word-link:hover .hero-word { fill: var(--otg-clay); }
+
+.hero-tagline {
+  font-size: clamp(1.5rem, 4.5vw, 2.25rem);
+  margin: 1.75rem 0 1rem;
+}
+
+.hero-leaps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-leaps a {
+  display: inline-block;
+  font-family: var(--otg-font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--otg-navy);
+  text-decoration: none;
+  border: 2px solid var(--otg-navy);
+  border-radius: 999px;
+  padding: 0.3em 1em;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.hero-leaps a:hover,
+.hero-leaps a.is-active {
+  background: var(--otg-clay);
+  border-color: var(--otg-clay);
+  color: var(--otg-navy);
+}
