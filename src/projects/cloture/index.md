@@ -31,7 +31,7 @@ It takes a couple of minutes and doesn't need an account.
 
 Cloture is an Expo and React Native app in the same workspace as GovLense. The
 two share an API, a database and a notification worker, all fed by the
-[GovLense data fetcher](/projects/govlense-data-fetcher/). The
+[GovLense data fetcher](/projects/govlense/#the-data-pipeline). The
 [website](https://cloture.govlense.app) and the pages behind shared links are
 Astro.
 
