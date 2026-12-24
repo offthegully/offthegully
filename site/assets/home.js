@@ -15,8 +15,8 @@
   const wordLink = $("hero-word-link");
   const leaps = JSON.parse(svg.dataset.leaps);
 
-  // Scene geometry, in viewBox units. Feet rest on the cliff ledge at y=100.
-  const START = { x: 96, y: 76 };
+  // Scene geometry, in viewBox units. Feet rest on the left cliff's rim.
+  const START = { x: 128, y: 94 };
   const ENTRY = { x: 215, y: 246 };   // where the diver meets the water
   const ARC = 75;                     // how far the flight bows above a straight line
   const SPIN = -540;                  // one and a half backflips, head first in
