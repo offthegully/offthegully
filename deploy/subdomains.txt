@@ -1,0 +1,14 @@
+# Static sites served at <subdomain>.offthegully.com.
+#
+# `deploy/deploy.sh <host>` (or `deploy/deploy.sh pages <host>`) clones each
+# repo's main branch and uploads <dir> from it to
+# /var/www/subdomains/<subdomain>/ on the server. Only what's pushed to main
+# goes live. To add a site, add a line and deploy; nginx and the wildcard
+# cert already cover any subdomain.
+#
+# /privacy-policy serves privacy-policy.html; / serves index.html, or
+# support.html if there's no index.html.
+#
+# subdomain       repo                                              dir
+identitycrisis    https://github.com/offthegully/guessinggame.git   web
+perenna           https://github.com/offthegully/perenna.git        web

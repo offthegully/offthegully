@@ -70,7 +70,9 @@ from this repo:
 
 ```sh
 deploy/deploy.sh bootstrap root@<server> you@example.com   # once, on a fresh Ubuntu 24.04+ box
+deploy/deploy.sh cert deploy@<server>                      # once, after bootstrap: subdomains
 deploy/deploy.sh deploy@<server>                           # after each push
+deploy/deploy.sh pages deploy@<server>                     # only the subdomain pages
 ```
 
 Bootstrap installs nginx, certbot, git and Node, enables the firewall
@@ -85,3 +87,35 @@ including to re-run bootstrap.
 Deploys pull `origin` on the server, so push first, then run `npm ci` and
 `npm run build` there. A failed build leaves the live site as it was. Apps must be started
 separately (systemd, pm2, docker, ...).
+
+## Subdomains
+
+`<app>.offthegully.com` serves static pages (support, privacy policy, terms)
+that live in each app's own repo. The list is `deploy/subdomains.txt`:
+
+```
+identitycrisis    https://github.com/offthegully/guessinggame.git   web
+perenna           https://github.com/offthegully/perenna.git        web
+```
+
+Every deploy clones the `main` branch of each repo on your machine and
+uploads its `web/` folder to `/var/www/subdomains/<app>/` on the server, so
+only what's pushed to `main` goes live and the server never needs access to
+the repos. URLs drop `.html` (`/privacy-policy` serves `privacy-policy.html`),
+and `/` serves `index.html`, or `support.html` if there's no index.
+
+To add a site, add a line to `deploy/subdomains.txt` and deploy. nginx
+(`nginx/subdomains.conf`), DNS and the cert already cover every subdomain.
+Removing a line doesn't delete the site from the server; delete its folder
+in `/var/www/subdomains/` by hand.
+
+One-time setup:
+
+1. In DigitalOcean DNS for `offthegully.com`, add an `A` record for `*`
+   pointing at the server.
+2. Create a DigitalOcean API token with read and write access to Domains
+   (API → Tokens), so certbot can add and remove a TXT record.
+3. Push and deploy this repo once, then run `deploy/deploy.sh cert
+   deploy@<server>` and paste the token when asked.
+   It gets a `*.offthegully.com` cert through a DNS challenge, renewed
+   automatically like the other cert, and enables `nginx/subdomains.conf`.
